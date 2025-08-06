@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Our School</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Our School <span style="font-weight: bold; color: #ffcc00;">ನಮ್ಮ ಶಾಲೆ</span></h1>
+    <p style="font-style: italic; color: #ffcc00;">ನಮ್ಮ ಶಾಲೆ – ಸಂಪರ್ಕದ ಸೇತುಬಂಧ</p>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      
+      <a href="admissions.html">Admissions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Contact Us</h2>
+    <p>If you have any questions, feel free to reach out to us!</p>
+
+    <section>
+      <h3>School Address</h3>
+      <p>Our Residential School,<br>
+         NH-75, Near Hassan,<br>
+         Karnataka, India - 573201</p>
+      <p><em>ನಮ್ಮ ವಸತಿ ಶಾಲೆ, ಎನ್‌ಎಚ್-೭೫, ಹಾಸನದ ಸಮೀಪ</em></p>
+
+      <h3>Email</h3>
+      <p>info@ourschool.edu.in</p>
+
+      <h3>Phone</h3>
+      <p>+91-98765-43210</p>
+    </section>
+
+    <section>
+      <h3>Contact Form</h3>
+      <form id="contactForm" class="contact-form">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div id="successMessage" style="display:none; color: green; font-weight: bold; margin-top: 20px;">
+        ✅ Message sent successfully! ಧನ್ಯವಾದಗಳು!
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Our School. All rights reserved.</p>
+    <p style="font-size: 0.9rem;">ಶಿಕ್ಷಣದ ಬೆಳಕಿನಲ್ಲಿ ಭವಿಷ್ಯ ನಿರ್ಮಾಣ!</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent real form submission
+      successMessage.style.display = 'block';
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>

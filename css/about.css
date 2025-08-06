@@ -1,0 +1,258 @@
+/*========= CSS VARIABLES =========*/
+:root {
+  --color-primary: #2c3e50;
+  --color-accent: #f1c40f;
+  --color-light: #ecf0f1;
+  --color-dark: #34495e;
+  --color-bg1: #ffffff;
+  --color-bg2: #f9f9f9;
+  --color-success: #27ae60;
+  --color-danger: #e74c3c;
+  --transition: all 0.3s ease;
+}
+
+/*========= RESET =========*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--color-bg2);
+  color: var(--color-dark);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/*========= HEADER =========*/
+header {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  animation: fadeIn 1s ease-in;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--color-accent);
+}
+
+/*========= MAIN =========*/
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.05);
+  animation: slideIn 1s ease-out;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+/*========= FOOTER =========*/
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: var(--color-primary);
+  color: white;
+  border-top: 4px solid var(--color-accent);
+}
+
+/*========= ACHIEVEMENTS =========*/
+.about__achievements-container {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 3rem;
+}
+
+.achievements__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.achievement__card {
+  background: var(--color-bg1);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.achievement__card:hover {
+  background: var(--color-bg2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.achievement__icon {
+  padding: 0.8rem;
+  border-radius: 1rem;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: white;
+  display: inline-block;
+}
+
+.achievement__card:nth-child(1) .achievement__icon {
+  background: var(--color-danger);
+}
+
+.achievement__card:nth-child(2) .achievement__icon {
+  background: var(--color-success);
+}
+
+.achievement__card:nth-child(3) .achievement__icon {
+  background: var(--color-primary);
+}
+
+/*========= TEAM =========*/
+.team {
+  background: var(--color-bg1);
+  padding: 40px 0;
+  box-shadow: inset 0 0 2rem rgba(0, 0, 0, 0.1);
+}
+
+.team__container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.team__member {
+  background: var(--color-bg2);
+  padding: 2rem;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.team__member:hover {
+  border-color: var(--color-primary);
+}
+
+.team__member-image img {
+  width: 100%;
+  border-radius: 50%;
+  filter: grayscale(80%);
+  transition: var(--transition);
+}
+
+.team__member:hover img {
+  filter: grayscale(0%);
+}
+
+.team__member-info h4 {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+.team__member-info p {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.team__member-socials {
+  position: absolute;
+  top: 50%;
+  right: -100%;
+  transform: translateY(-50%);
+  background: var(--color-primary);
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.team__member:hover .team__member-socials {
+  right: 0;
+}
+
+.team__member-socials a {
+  padding: 10px;
+  color: white;
+}
+
+/*========= CONTACT FORM =========*/
+form input,
+form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+form button {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  margin-top: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+form button:hover {
+  background-color: var(--color-success);
+}
+
+/*========= ANIMATIONS =========*/
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/*========= RESPONSIVE =========*/
+@media (max-width: 768px) {
+  .about__achievements-container {
+    grid-template-columns: 1fr;
+  }
+
+  .team__container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  nav a {
+    display: block;
+    margin: 8px 0;
+  }
+
+  .team__container {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    font-size: 14px;
+  }
+}
